@@ -20,6 +20,18 @@ const mp4 = `${base}.mp4`;
 const webm = `${base}.webm`;
 const hasLoop = loopFiles.has(mp4) || loopFiles.has(webm);
 
+const postersDir = path.join(process.cwd(), 'public', 'posters');
+const poster = fs.existsSync(path.join(postersDir, `${item.slug}.jpg`))
+  ? `/posters/${item.slug}.jpg`
+  : '';
+
+// الفيديو الكامل بيتفرّج عليه من بلاير Vimeo — مفيش ملف تقيل في الريبو.
+// والبلاير مابينزلش غير بعد الضغط: قبلها الصفحة فيها صورة واحدة بس.
+const vimeoSrc = item.vimeo
+  ? `https://player.vimeo.com/video/${item.vimeo}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`
+  : '';
+const vimeoPage = item.vimeo ? `https://vimeo.com/${item.vimeo}` : '';
+
 const credits = [
   ['Client', item.client],
   ['Role', item.role],
@@ -49,12 +61,21 @@ const credits = [
       style={`aspect-ratio:${item.ar}`}
       transition:name={`card-${item.slug}`}
     >
+      {poster && (
+        <img class="hero-p" src={poster} alt={`${item.title} — ${item.client}`} />
+      )}
       {hasLoop && (
         <video
           class="hero-v" muted loop playsinline autoplay
           data-mp4={loopFiles.has(mp4) ? `/loops/${mp4}` : ''}
           data-webm={loopFiles.has(webm) ? `/loops/${webm}` : ''}
         ></video>
+      )}
+      {vimeoSrc && (
+        <button class="play" type="button" data-src={vimeoSrc}>
+          <span class="disc" aria-hidden="true"></span>
+          <span class="mono">Play</span>
+        </button>
       )}
       <span class="ar mono">{item.ar.replace(/ /g, '')}</span>
       <span class="dur mono">{item.tc}</span>
@@ -68,12 +89,21 @@ const credits = [
       {credits.map(([k, v]) => (
         <div><dt class="mono">{k}</dt><dd>{v}</dd></div>
       ))}
+      {vimeoPage && (
+        <div>
+          <dt class="mono">Watch</dt>
+          <dd><a href={vimeoPage} rel="noopener">على Vimeo ↗</a></dd>
+        </div>
+      )}
     </dl>
 
+    {/* القسم اللي نصّه فاضي مابيتعرضش خالص — أحسن من عنوان تحته فراغ */}
     <div class="story" data-stagger>
-      <section><h2 class="mono">Brief</h2><p dir="rtl">{item.brief}</p></section>
-      <section><h2 class="mono">Approach</h2><p dir="rtl">{item.approach}</p></section>
-      <section><h2 class="mono">Result</h2><p dir="rtl">{item.result}</p></section>
+      {([['Brief', item.brief], ['Approach', item.approach], ['Result', item.result]] as const)
+        .filter(([, text]) => text.trim())
+        .map(([label, text]) => (
+          <section><h2 class="mono">{label}</h2><p dir="rtl">{text}</p></section>
+        ))}
     </div>
 
     <a class="next" href={`/work/${next.slug}`}>
@@ -112,7 +142,31 @@ const credits = [
     background: var(--surface-1); border: 1px solid var(--line);
     overflow: hidden;
   }
-  .hero-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-v, .hero-p { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .play {
+    position: absolute; inset: 0; z-index: 2;
+    display: grid; place-content: center; gap: 10px; justify-items: center;
+    background: rgba(10, 10, 10, .18); border: 0; cursor: pointer;
+    color: var(--text); font: inherit;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .play:hover { background: rgba(10, 10, 10, .32); }
+  .play .disc {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 1px solid rgba(215, 204, 200, .5);
+    background: rgba(10, 10, 10, .35);
+    display: grid; place-content: center;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .play .disc::after {
+    content: ''; width: 0; height: 0; margin-inline-start: 3px;
+    border-inline-start: 13px solid var(--text);
+    border-block: 8px solid transparent;
+  }
+  .play:hover .disc { border-color: var(--accent); }
+  .play .mono { font-size: var(--t-mono); color: var(--text-dim); }
   .ar  { position: absolute; left: 10px;  bottom: 9px; }
   .dur { position: absolute; right: 10px; bottom: 9px; }
 
@@ -125,6 +179,7 @@ const credits = [
   }
   .credits dt { margin-bottom: 4px; }
   .credits dd { margin: 0; font-size: .95rem; }
+  .credits a { color: var(--accent); text-decoration: none; }
 
   .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s-5); }
   .story h2 { margin-bottom: var(--s-3); }
@@ -153,5 +208,23 @@ const credits = [
     v.load();
     v.play().catch(() => {});
   };
-  document.addEventListener('astro:page-load', init);
+
+  // بلاير Vimeo بينزل بعد الضغط بس — قبلها الهيرو صورة ولوب محلي،
+  // يعني صفر طلب لطرف تالت لحد ما الزائر يطلب الفيديو فعلًا
+  const play = () => {
+    const btn = document.querySelector<HTMLButtonElement>('.play');
+    if (!btn || btn.dataset.ready) return;
+    btn.dataset.ready = '1';
+    btn.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = btn.dataset.src!;
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.title = document.title;
+      btn.closest('.hero')!.append(frame);
+      btn.remove();
+      document.querySelector<HTMLVideoElement>('.hero-v')?.pause();
+    });
+  };
+
+  document.addEventListener('astro:page-load', () => { init(); play(); });
 </script>

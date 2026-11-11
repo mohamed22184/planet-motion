@@ -9,6 +9,9 @@ export type Item = {
   year: string;
   tools: string;
   tc: string;
+  /** رقم الفيديو على Vimeo — منه البلاير في صفحة المشروع والـposter.
+   *  فاضي = الكارت يفضل مستطيل من غير صورة ولا بلاير. */
+  vimeo: string;
   brief: string;
   approach: string;
   result: string;
@@ -33,9 +36,10 @@ export type Section = {
 const P = (
   slug: string, title: string, client: string, role: string, tc: string,
   w: number, ar: string, dx: number, dy: number, dz: number,
+  vimeo = '',
 ): Item => ({
   slug, title, client, role, year: '2026', tools: 'After Effects · Premiere Pro',
-  tc, w, ar, dx, dy, dz,
+  tc, vimeo, w, ar, dx, dy, dz,
   brief: 'نص مؤقت — الملخّص اللي العميل جه بيه، في سطرين أو تلاتة.',
   approach: 'نص مؤقت — إزاي اتعاملت معاه: القرارات، الإيقاع، الأدوات.',
   result: 'نص مؤقت — النتيجة: أرقام، أثر، أو رد فعل العميل.',

@@ -17,6 +17,15 @@ const hasLoop = (name: string) =>
 const loopSrc = (name: string, ext: 'mp4' | 'webm') =>
   loopFiles.has(`${name}.${ext}`) ? `/loops/${name}.${ext}` : '';
 
+// الـposter صورة واحدة من Vimeo (`node scripts/fetch-posters.mjs`).
+// بتظهر فورًا والكارت مابيفضلش مستطيل فاضي لحد ما اللوب ينزل.
+const postersDir = path.join(process.cwd(), 'public', 'posters');
+const posterFiles = new Set(
+  fs.existsSync(postersDir) ? fs.readdirSync(postersDir) : [],
+);
+const posterSrc = (slug: string) =>
+  posterFiles.has(`${slug}.jpg`) ? `/posters/${slug}.jpg` : '';
+
 // كل قسم = مجموعة فيديوهات في عنقود ثلاثي الأبعاد.
 // x/y/z = مركز العنقود · العناصر متوزعة حواليه بإزاحات صغيرة
 // عشان يبقى للعنقود نفسه عمق جوّاه.
@@ -117,6 +126,9 @@ const SEGS = sections.length + 1;
               >
                 {/* preload="none" مقصودة: مفيش بايت واحد بينزل لحد ما
                     القسم يقرب. الـmp4 الأول والـwebm احتياطي. */}
+                {posterSrc(it.slug) && (
+                  <img class="p" src={posterSrc(it.slug)} alt="" loading="lazy" decoding="async" />
+                )}
                 {hasLoop(loopBase(it.slug)) && (
                   <video
                     class="v"
@@ -279,6 +291,10 @@ const SEGS = sections.length + 1;
   .thumb::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(135deg, rgba(245,245,245,.06), transparent 46%);
+  }
+  .p {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
   }
   .v {
     position: absolute; inset: 0; width: 100%; height: 100%;

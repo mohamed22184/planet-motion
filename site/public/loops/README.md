@@ -8,22 +8,24 @@
 
 | الملف | المكان |
 |---|---|
-| `reel-2026.mp4` | الـReel — مركز الفراغ |
-| `brand-film.mp4` | Motion — Brand film |
-| `social-loop.mp4` | Motion — Social loop |
-| `explainer.mp4` | Motion — Explainer |
-| `vertical-cut.mp4` | Motion — Vertical cut |
-| `title-system.mp4` | Motion — Title system |
-| `ai-spot.mp4` | AI — AI spot |
-| `ai-vertical.mp4` | AI — AI vertical |
-| `ai-texture.mp4` | AI — AI texture |
-| `ai-hybrid.mp4` | AI — AI hybrid |
-| `doc-cut.mp4` | Edit — Doc cut |
-| `promo.mp4` | Edit — Promo |
-| `long-form.mp4` | Edit — Long form |
-| `reels-pack.mp4` | Edit — Reels pack |
+| `dragon.mp4` | Featured — مركز الفراغ |
+| `founding-day.mp4` | Motion — Founding Day |
+| `faya.mp4` | Motion — Faya |
+| `teryana.mp4` | Motion — Teryana |
+| `likemoon.mp4` | Motion — Likemoon |
+| `iasst-saudi.mp4` | Motion — IASST Now in Saudi |
+| `ai-interior-01.mp4` | AI — AI Interior 01 |
+| `ai-interior-02.mp4` | AI — AI Interior 02 |
+| `ai-interior-03.mp4` | AI — AI Interior 03 |
+| `iasst-event.mp4` | Edit — IASST Event |
+| `malaz.mp4` | Edit — Malaz |
+| `barq.mp4` | Edit — Barq |
+| `joint-clinic.mp4` | Edit — Joint Clinic |
 | `about.mp4` | كارت About |
 | `contact.mp4` | كارت Contact |
+
+لحد ما اللوب يتحط، الكارت بيعرض صورة الغلاف من Vimeo
+(`public/posters/<slug>.jpg`) — مش مستطيل فاضي.
 
 لو غيّرت أسماء المشاريع في `src/data/work.ts`، أسماء الملفات بتتغير
 معاها (الـslug هو المصدر).

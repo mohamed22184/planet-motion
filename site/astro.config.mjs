@@ -3,7 +3,8 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  // الدومين لسه مش متقرر — ده اللي الموقع بيستخدمه في الإيميل.
-  // اللينكات المطلقة (canonical وOG والـsitemap) كلها بتتبني منه.
-  site: 'https://planetmotion.studio',
+  // الموقع منشور على GitHub Pages لحد ما يبقى فيه دومين خاص.
+  // اللينكات المطلقة (canonical وOG والـsitemap) كلها بتتبني منه —
+  // لو اتغيّر الدومين، ده السطر الوحيد اللي يتغيّر.
+  site: 'https://mohamed22184.github.io',
 });

@@ -59,7 +59,7 @@ const SEGS = sections.length + 1;
               <li>
                 <a href={sec.id === 'about' || sec.id === 'contact' ? `/${sec.id}` : `/work/${it.slug}`}>
                   {it.title}
-                  <span class="mono">{sec.id === 'about' || sec.id === 'contact' ? '' : `${it.client} · ${it.role}`}</span>
+                  <span class="mono">{sec.id === 'about' || sec.id === 'contact' ? '' : [it.client, it.role].filter(Boolean).join(' · ')}</span>
                 </a>
               </li>
             ))}
@@ -94,8 +94,8 @@ const SEGS = sections.length + 1;
     </div>
     <div class="scrub-label" id="scrubLabel">
       <span class="n mono" id="scrubN">01</span>
-      <span class="t" id="scrubT">Reel 2026</span>
-      <span class="m mono" id="scrubM">01:24</span>
+      <span class="t" id="scrubT">{sections[0].label}</span>
+      <span class="m mono" id="scrubM">{sections[0].meta}</span>
     </div>
   </nav>
 

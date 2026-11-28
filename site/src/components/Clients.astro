@@ -1,0 +1,69 @@
+---
+// صف لوجوهات العملاء. القاعدة: اللوجو اللي ملوش ملف بيتعرض اسمه
+// مكتوب — الشبكة بتفضل كاملة وإنت بتضيف الملفات واحد واحد، من غير
+// مربعات فاضية ولا صور مكسورة.
+import fs from 'node:fs';
+import path from 'node:path';
+import { clients } from '../data/clients';
+
+type Props = { limit?: number };
+const { limit } = Astro.props;
+
+const dir = path.join(process.cwd(), 'public', 'clients');
+const files = new Set(fs.existsSync(dir) ? fs.readdirSync(dir) : []);
+const logo = (slug: string) => {
+  for (const ext of ['svg', 'png', 'webp']) {
+    if (files.has(`${slug}.${ext}`)) return `/clients/${slug}.${ext}`;
+  }
+  return '';
+};
+
+const list = limit ? clients.slice(0, limit) : clients;
+---
+
+<ul class="logos" data-stagger>
+  {list.map((c) => (
+    <li>
+      {logo(c.slug)
+        ? <img src={logo(c.slug)} alt={c.name} loading="lazy" decoding="async" />
+        : <span class="word">{c.name}</span>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .logos {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    border-block-start: 1px solid var(--line);
+    border-inline-start: 1px solid var(--line);
+  }
+  .logos li {
+    display: grid; place-items: center;
+    min-height: 92px; padding: var(--s-3);
+    border-block-end: 1px solid var(--line);
+    border-inline-end: 1px solid var(--line);
+  }
+
+  /* كل اللوجوهات بيضا: `brightness(0)` بتخلي البكسل الملوّن أسود
+     و`invert(1)` بتقلبه أبيض — الشفافية بتفضل زي ما هي. كده مش فارق
+     اللوجو جايلك أبيض ولا كحلي ولا ملوّن، والصف كله بلون واحد.
+     height ثابت كمان: من غير ارتفاع صريح الصورة بتتحسب 0×0 جوه خلية
+     الجريد وبتختفي. */
+  .logos img {
+    max-width: 100%; height: 44px; width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: .62;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+  .logos li:hover img { opacity: 1; }
+
+  .word {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 1.05rem; letter-spacing: -.02em;
+    color: var(--text-mute); text-align: center;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .logos li:hover .word { color: var(--text); }
+</style>

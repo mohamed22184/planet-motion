@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Clients from '../components/Clients.astro';
 
-const services = ['Edit', 'Motion design', 'AI workflows', 'Colour', 'Sound'];
-const clients = ['Client one', 'Client two', 'Client three', 'Client four'];
+const services = ['Motion graphics', 'Video editing', 'Logo animation', 'Social campaigns', 'AI workflows'];
+
 ---
 
 <Base
   title="About — Planet Motion"
-  description="Mohamed — video editor and motion designer between Cairo and Riyadh. Edit, motion design, AI workflows, colour and sound."
+  description="Mohamed — motion designer and video editor based in Banha, Egypt. Motion graphics, logo animation, social campaigns and AI workflows."
 >
   <div class="furniture">
     <a class="mono tl" href="/">Planet<br />Motion</a>
@@ -20,9 +21,12 @@ const clients = ['Client one', 'Client two', 'Client three', 'Client four'];
       <span class="line-mask"><span><em>&amp;</em> motion designer</span></span>
     </h1>
 
+    <!-- النص ده من البايو بتاعك على Vimeo — عدّله زي ما تحب -->
     <p class="lead">
-      Cairo and Riyadh. I cut film, build motion systems, and finish
-      AI-generated material into work that holds up on a client's timeline.
+      Banha, Egypt. I graduated from the Faculty of Mass Media, Banha
+      University, and I have over two years of motion graphics — full
+      projects from concept to final delivery — plus editing with a close
+      eye on storytelling and visual flow.
     </p>
 
     <div class="cols" data-stagger>
@@ -31,18 +35,19 @@ const clients = ['Client one', 'Client two', 'Client three', 'Client four'];
         <ul>{services.map((s) => <li>{s}</li>)}</ul>
       </section>
       <section>
-        <h2 class="mono">Selected clients</h2>
-        <ul>{clients.map((c) => <li>{c}</li>)}</ul>
-      </section>
-      <section>
         <h2 class="mono">Contact</h2>
         <ul>
-          <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-          <li>WhatsApp</li>
-          <li>Download CV</li>
+          <li><a href="mailto:mohamed22184@gmail.com">mohamed22184@gmail.com</a></li>
+          <li><a href="https://wa.me/201014566800">+20 101 456 6800</a></li>
+          <li><a href="https://vimeo.com/user143715046">Vimeo ↗</a></li>
         </ul>
       </section>
     </div>
+
+    <section class="clients">
+      <h2 class="mono">Clients</h2>
+      <Clients />
+    </section>
   </main>
 </Base>
 
@@ -62,4 +67,7 @@ const clients = ['Client one', 'Client two', 'Client three', 'Client four'];
   .cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .cols li { border-top: 1px solid var(--line); padding-top: 8px; }
   .cols a { color: var(--accent); text-decoration: none; }
+
+  .clients { margin-top: var(--s-8); }
+  .clients h2 { font-size: var(--t-mono); margin-bottom: var(--s-4); }
 </style>

@@ -33,23 +33,42 @@ export type Section = {
   items: Item[];
 };
 
-const P = (
-  slug: string, title: string, client: string, role: string, tc: string,
-  w: number, ar: string, dx: number, dy: number, dz: number,
-  vimeo = '',
-): Item => ({
-  slug, title, client, role, year: '2026', tools: 'After Effects · Premiere Pro',
-  tc, vimeo, w, ar, dx, dy, dz,
-  brief: 'نص مؤقت — الملخّص اللي العميل جه بيه، في سطرين أو تلاتة.',
-  approach: 'نص مؤقت — إزاي اتعاملت معاه: القرارات، الإيقاع، الأدوات.',
-  result: 'نص مؤقت — النتيجة: أرقام، أثر، أو رد فعل العميل.',
+// الشغل الحقيقي من https://vimeo.com/user143715046 — العنوان والمدة
+// والسنة والنسبة كلها من بيانات الفيديو نفسه على Vimeo، مش متخمّنة.
+// الجرد الكامل (72 فيديو) في docs/vimeo-inventory.md.
+//
+// الـbrief سطر وصفي من اللي باين في الفيديو. الـapproach والـresult
+// فاضيين عن قصد: دول محتاجين كلام منك (قرارات الشغل، رد فعل العميل)،
+// والقسم الفاضي مابيتعرضش في صفحة المشروع بدل ما نخترع أرقام.
+type Spec = {
+  slug: string; title: string; client?: string; role: string;
+  year: string; tc: string; vimeo: string; brief: string;
+  w: number; ar: string; dx: number; dy: number; dz: number;
+};
+const P = (o: Spec): Item => ({
+  tools: 'After Effects · Premiere Pro',
+  approach: '', result: '',
+  ...o,
+  client: o.client ?? '',
+});
+
+/** للكروت اللي مش مشاريع (About / Contact) */
+const Page = (slug: string, title: string, w: number, ar: string): Item => ({
+  slug, title, client: '', role: '', year: '', tools: '', tc: '', vimeo: '',
+  brief: '', approach: '', result: '', w, ar, dx: 0, dy: 0, dz: 0,
 });
 
 export const sections: Section[] = [
   {
-    id: 'reel', label: 'Reel 2026', meta: '01:24', d: 470,
+    // مفيش ريل على Vimeo — المركز بياخد أقوى شغلانة لحد ما الريل يتعمل
+    id: 'reel', label: 'Featured', meta: 'Dragon', d: 470,
     x: 0, y: 0, z: -250,
-    items: [P('reel-2026', 'Reel 2026', 'Planet Motion', 'Edit · Motion', '00:00', 660, '16 / 9', 0, 0, 0)],
+    items: [
+      P({ slug: 'dragon', title: 'Dragon', client: 'Dragon', role: 'Motion design',
+          year: '2026', tc: '00:34', vimeo: '1163464194', w: 250, ar: '9 / 16',
+          dx: 0, dy: 0, dz: 0,
+          brief: 'من حملة Dragon: فيديوهات عمودية وتيزرات ولوجو أنيميشن للبراند — 12 فيديو للحملة كلها على Vimeo.' }),
+    ],
   },
   {
     // كل عنقود فيه كارت مسيطر وباقي الكروت أصغر بوضوح — التباين في
@@ -57,42 +76,77 @@ export const sections: Section[] = [
     id: 'motion', label: 'Motion', meta: '05 films', d: 180,
     x: -1560, y: -700, z: -1200,
     items: [
-      P('brand-film', 'Brand film', 'Client one', 'Lead animator', '00:42', 470, '16 / 9', -150, -120, 200),
-      P('social-loop', 'Social loop', 'Client two', 'Motion design', '01:10', 190, '1 / 1', 250, -175, -60),
-      P('explainer', 'Explainer', 'Client three', 'Edit · Motion', '00:28', 230, '16 / 9', 245, 55, 150),
-      P('vertical-cut', 'Vertical cut', 'Client four', 'Edit', '00:55', 150, '9 / 16', -95, 190, -110),
-      P('title-system', 'Title system', 'Client five', 'Motion design', '02:06', 175, '1 / 1', 165, 235, -260),
+      P({ slug: 'founding-day', title: 'Founding Day', role: 'Motion design',
+          year: '2025', tc: '01:19', vimeo: '1072678336', w: 470, ar: '16 / 9',
+          dx: -150, dy: -120, dz: 200,
+          brief: 'فيديو يوم التأسيس السعودي — كولاج موشن بالعرض، دقيقة و19 ثانية.' }),
+      P({ slug: 'faya', title: 'Faya', client: 'Faya', role: 'Motion design',
+          year: '2026', tc: '00:27', vimeo: '1163466303', w: 130, ar: '9 / 16',
+          dx: 250, dy: -205, dz: -60,
+          brief: 'سلسلة إعلانات عمودية لمنتجات Faya — 4 فيديوهات.' }),
+      P({ slug: 'teryana', title: 'Teryana', client: 'Teryana', role: 'Motion design',
+          year: '2025', tc: '00:40', vimeo: '1102044967', w: 130, ar: '9 / 16',
+          dx: 255, dy: 60, dz: 150,
+          brief: 'سلسلة لـTeryana للقهوة: بروموهات وموشن للباكدجات — 5 فيديوهات.' }),
+      P({ slug: 'likemoon', title: 'Likemoon', client: 'Likemoon', role: 'Motion design',
+          year: '2026', tc: '00:20', vimeo: '1197486588', w: 140, ar: '9 / 16',
+          dx: -95, dy: 215, dz: -110,
+          brief: 'إعلانات عمودية لمنتجات Likemoon — 3 فيديوهات.' }),
+      P({ slug: 'iasst-saudi', title: 'IASST — Now in Saudi', client: 'IASST', role: 'Motion design',
+          year: '2025', tc: '00:58', vimeo: '1102040413', w: 125, ar: '9 / 16',
+          dx: 110, dy: 280, dz: -260,
+          brief: 'كولاج موشن لإعلان وصول IASST للسعودية.' }),
     ],
   },
   {
-    id: 'ai', label: 'AI', meta: '04 experiments', d: 190,
+    id: 'ai', label: 'AI', meta: '03 pieces', d: 190,
     x: 1580, y: -700, z: -1600,
     items: [
-      P('ai-spot', 'AI spot', 'Client six', 'Direction · Finish', '00:33', 420, '16 / 9', 110, -110, 180),
-      P('ai-vertical', 'AI vertical', 'Personal', 'Experiment', '00:18', 165, '9 / 16', -215, -60, -40),
-      P('ai-texture', 'AI texture', 'Personal', 'Experiment', '00:47', 185, '1 / 1', 185, 165, 120),
-      P('ai-hybrid', 'AI hybrid', 'Client seven', 'Comp · Edit', '01:02', 215, '16 / 9', -170, 195, -200),
+      P({ slug: 'ai-interior-01', title: 'AI Interior 01', role: 'AI visuals · Edit',
+          year: '2025', tc: '00:30', vimeo: '1134084129', w: 200, ar: '9 / 16',
+          dx: 90, dy: -110, dz: 180,
+          brief: 'تصميم داخلي متولّد بالذكاء الاصطناعي — تحوّلات مستوحاة من الطبيعة.' }),
+      P({ slug: 'ai-interior-02', title: 'AI Interior 02', role: 'AI visuals · Edit',
+          year: '2025', tc: '00:25', vimeo: '1134077763', w: 140, ar: '9 / 16',
+          dx: -200, dy: -40, dz: -40,
+          brief: 'من نفس السلسلة: مساحات داخلية متولّدة بالذكاء الاصطناعي، مستوحاة من الطبيعة.' }),
+      P({ slug: 'ai-interior-03', title: 'AI Interior 03', role: 'AI visuals · Edit',
+          year: '2025', tc: '00:32', vimeo: '1134077575', w: 140, ar: '9 / 16',
+          dx: 235, dy: 215, dz: 60,
+          brief: 'الجزء التالت من السلسلة — نفس الفكرة على مساحة تانية.' }),
     ],
   },
   {
     id: 'edit', label: 'Edit', meta: '04 cuts', d: 185,
     x: -1700, y: 620, z: -1000,
     items: [
-      P('doc-cut', 'Doc cut', 'Client eight', 'Editor', '01:35', 450, '16 / 9', -130, -115, 190),
-      P('promo', 'Promo', 'Client nine', 'Editor', '00:51', 180, '1 / 1', 235, -145, -70),
-      P('long-form', 'Long form', 'Client ten', 'Editor', '02:14', 225, '16 / 9', 230, 75, 140),
-      P('reels-pack', 'Reels pack', 'Client eleven', 'Editor', '00:39', 155, '9 / 16', -85, 195, -190),
+      P({ slug: 'iasst-event', title: 'IASST Event', client: 'IASST', role: 'Edit',
+          year: '2025', tc: '00:43', vimeo: '1102040193', w: 450, ar: '16 / 9',
+          dx: -130, dy: -115, dz: 190,
+          brief: 'تغطية فعالية IASST — مونتاج بالعرض.' }),
+      P({ slug: 'malaz', title: 'Malaz', client: 'Malaz', role: 'Edit',
+          year: '2025', tc: '01:31', vimeo: '1100845389', w: 130, ar: '9 / 16',
+          dx: 330, dy: -185, dz: -70,
+          brief: 'فيديو Malaz — مونتاج عمودي، دقيقة ونص.' }),
+      P({ slug: 'barq', title: 'Barq', client: 'Barq', role: 'Edit',
+          year: '2025', tc: '01:22', vimeo: '1102036132', w: 130, ar: '9 / 16',
+          dx: 250, dy: 135, dz: 140,
+          brief: 'فيديو Barq — مونتاج عمودي لمتحدثة قدام الكاميرا.' }),
+      P({ slug: 'joint-clinic', title: 'Joint Clinic', client: 'Joint Clinic', role: 'Edit',
+          year: '2025', tc: '01:12', vimeo: '1102035227', w: 140, ar: '9 / 16',
+          dx: -85, dy: 215, dz: -190,
+          brief: 'فيديو Joint Clinic — مونتاج عمودي لمتحدث قدام الكاميرا.' }),
     ],
   },
   {
-    id: 'about', label: 'About', meta: 'Cairo / Riyadh', d: 300,
+    id: 'about', label: 'About', meta: 'Banha · Egypt', d: 300,
     x: 1720, y: 620, z: -2000,
-    items: [P('about', 'About', '—', '—', '—', 430, '1 / 1', 0, 0, 0)],
+    items: [Page('about', 'About', 430, '1 / 1')],
   },
   {
     id: 'contact', label: 'Contact', meta: "Let's talk", d: 300,
     x: 0, y: 1250, z: -2400,
-    items: [P('contact', 'Contact', '—', '—', '—', 500, '16 / 9', 0, 0, 0)],
+    items: [Page('contact', 'Contact', 500, '16 / 9')],
   },
 ];
 
@@ -101,7 +155,7 @@ export const allItems = sections.flatMap((s) =>
   s.items.map((it) => ({ ...it, section: s.label, sectionId: s.id })),
 );
 
-/** اسم ملف اللوب = slug المشروع (`brand-film.mp4`) — **مصدر واحد**.
+/** اسم ملف اللوب = slug المشروع (`faya.mp4`) — **مصدر واحد**.
  *  كان فيه تسميتين: الرئيسية بترقم (`motion-1`) وصفحة المشروع
  *  بالقسم+الـslug، فملف واحد مكنش يخدم الاتنين والهيرو كان هيفضل
  *  فاضي مهما تضيف. الـslug فريد أصلًا (هو مسار الصفحة). */

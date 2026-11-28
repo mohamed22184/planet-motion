@@ -32,17 +32,24 @@ const vimeoSrc = item.vimeo
   : '';
 const vimeoPage = item.vimeo ? `https://vimeo.com/${item.vimeo}` : '';
 
-const credits = [
+// الحقل الفاضي (عميل مش معروف مثلًا) مابيتعرضش بدل «Client —»
+// نسبة العرض للطول كرقم: الهيرو العمودي (9:16) كان بيطلع 944×1678
+// على شاشة لابتوب — أطول من الشاشة مرتين. العرض بيتحسب من أقصى
+// ارتفاع مسموح، فالفيديو العمودي بيقف عند ~78% من الشاشة.
+const [arW, arH] = item.ar.split('/').map((n) => parseFloat(n));
+const ratio = arW / arH;
+
+const credits = ([
   ['Client', item.client],
   ['Role', item.role],
   ['Year', item.year],
   ['Tools', item.tools],
-] as const;
+] as const).filter(([, v]) => v);
 ---
 
 <Base
   title={`${item.title} — Planet Motion`}
-  description={`${item.title} — ${item.client} · ${item.role} · ${item.year}. ${item.section} work by Mohamed, Planet Motion.`}
+  description={`${item.title} — ${[item.client, item.role, item.year].filter(Boolean).join(' · ')}. ${item.section} work by Mohamed, Planet Motion.`}
 >
   <div class="frame" aria-hidden="true">
     <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
@@ -58,7 +65,7 @@ const credits = [
          المتصفح بيعمل المورف بين العنصرين اللي ليهم نفس الاسم -->
     <div
       class="hero"
-      style={`aspect-ratio:${item.ar}`}
+      style={`aspect-ratio:${item.ar};--r:${ratio.toFixed(4)}`}
       transition:name={`card-${item.slug}`}
     >
       {poster && (
@@ -138,7 +145,7 @@ const credits = [
   .page { padding-block: calc(var(--fi) + 56px) var(--s-8); }
 
   .hero {
-    position: relative; width: min(1100px, 100%);
+    position: relative; width: min(1100px, 100%, calc(78svh * var(--r)));
     background: var(--surface-1); border: 1px solid var(--line);
     overflow: hidden;
   }

@@ -3,15 +3,17 @@ import Base from '../layouts/Base.astro';
 
 // الريبورت: إيميل + واتساب + رابط حجز مكالمة. من غير فورم طويل —
 // الفورم الطويل بيضيّع العميل، والإيميل المباشر بيوصل أسرع.
+// صف «احجز مكالمة» اتشال: مكنش وراه لينك حقيقي، وزرار بيروح على
+// `#` أسوأ من إنه مش موجود.
 const ways = [
-  { label: 'Email',    value: 'hello@planetmotion.studio', href: 'mailto:hello@planetmotion.studio', note: 'أسرع طريقة — بيتردّ عليه في نفس اليوم' },
-  { label: 'WhatsApp', value: '+20 ——— ———',              href: 'https://wa.me/20',                   note: 'للمشاريع المستعجلة' },
-  { label: 'Call',     value: 'احجز 20 دقيقة',             href: '#',                                  note: 'لو المشروع محتاج كلام قبل العرض' },
+  { label: 'Email',    value: 'mohamed22184@gmail.com', href: 'mailto:mohamed22184@gmail.com', note: 'أسرع طريقة — بيتردّ عليه في نفس اليوم' },
+  { label: 'WhatsApp', value: '+20 101 456 6800',       href: 'https://wa.me/201014566800',    note: 'للمشاريع المستعجلة' },
+  { label: 'Vimeo',    value: 'الشغل كامل',             href: 'https://vimeo.com/user143715046', note: '72 فيديو — أكتر من اللي على الموقع' },
 ];
 
 const info = [
-  ['Based in', 'Cairo · Riyadh'],
-  ['Timezone', 'GMT+2 / GMT+3'],
+  ['Based in', 'Banha · Egypt'],
+  ['Timezone', 'GMT+2'],
   ['Languages', 'العربية · English'],
   ['Working on', 'Brand films · Social · AI workflows'],
 ];
@@ -19,7 +21,7 @@ const info = [
 
 <Base
   title="Contact — Planet Motion"
-  description="Start a project with Planet Motion — Mohamed, video editor and motion designer in Cairo and Riyadh."
+  description="Start a project with Planet Motion — Mohamed, motion designer and video editor in Banha, Egypt."
 >
   <div class="frame" aria-hidden="true">
     <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>

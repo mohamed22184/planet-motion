@@ -8,7 +8,8 @@ import { readdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
-const SITE = 'https://planetmotion.studio';
+// لازم يطابق `site` في astro.config.mjs
+const SITE = 'https://mohamed22184.github.io';
 const SKIP = [/^\/logo$/, /^\/theme$/, /^\/experiments(\/|$)/, /^\/og$/, /^\/404$/];
 
 async function walk(dir) {

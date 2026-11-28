@@ -26,13 +26,13 @@ interface Props {
 }
 const {
   title,
-  description = 'Mohamed — video editor and motion designer. Cairo and Riyadh. Film, motion systems, and AI-finished work that holds up on a client timeline.',
+  description = 'Mohamed — motion designer and video editor in Banha, Egypt. Motion graphics, logo animation, social campaigns, and AI-finished work.',
 } = Astro.props;
 
 // الدومين لسه مش متقرر (planetmotion.com محجوز). دلوقتي بنستخدم
 // اللي الموقع نفسه بيستخدمه في الإيميل — ولو اتغير، يتغيّر في
 // astro.config.mjs بس.
-const SITE = Astro.site ?? new URL('https://planetmotion.studio');
+const SITE = Astro.site ?? new URL('https://mohamed22184.github.io');
 const canonical = new URL(Astro.url.pathname, SITE).href;
 const ogImage = new URL('/og.jpg', SITE).href;
 ---
@@ -140,7 +140,7 @@ const ogImage = new URL('/og.jpg', SITE).href;
 
       <div class="menu-foot mono">
         <span><Mark size={15} class="mk" /> Planet Motion · Available</span>
-        <a href="mailto:hello@planetmotion.studio">hello@planetmotion.studio</a>
+        <a href="mailto:mohamed22184@gmail.com">mohamed22184@gmail.com</a>
       </div>
     </div>
     <div class="wipe" id="wipe" aria-hidden="true" transition:persist="wipe"></div>

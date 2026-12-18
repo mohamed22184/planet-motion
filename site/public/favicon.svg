@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- علامة Planet Motion. الكيفريم اتشال من الفافيكون:
+  <!-- علامة Motion Planet. الكيفريم اتشال من الفافيكون:
        عند 16px كان بيبقى نقطة مالهاش معنى وبيوسّخ الصورة الظلية. -->
   <rect width="32" height="32" fill="#140F0D"/>
   <g transform="translate(16 16)">
